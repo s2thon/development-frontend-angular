@@ -1,0 +1,580 @@
+@use "sass:color";
+// src/app/admin/components/layout/layout.component.scss
+
+// Admin Panel Layout - Şık ve Kullanıcı Dostu Tasarım
+
+// Renk Paleti
+$primary: #4e73df;
+$primary-dark: #3a5bc7;
+$secondary: #858796;
+$success: #1cc88a;
+$info: #36b9cc;
+$warning: #f6c23e;
+$danger: #e74a3b;
+$dark: #1e293b; 
+$dark-secondary: #293a57;
+$light: #f8f9fc;
+$white: #ffffff;
+$card-border: rgba(255, 255, 255, 0.08);
+$shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+$border-radius: 0.35rem;
+$transition-speed: 0.2s;
+
+// Mixins
+@mixin hover-state {
+  transition: all $transition-speed ease-in-out;
+  
+  &:hover, &:focus {
+    transform: translateY(-2px);
+  }
+}
+
+@mixin button-style($bg-color, $text-color, $hover-color) {
+  background-color: $bg-color;
+  color: $text-color;
+  border: none;
+  box-shadow: 0 2px 4px rgba(color.adjust($bg-color, $lightness: -30%), 0.3);
+  
+  &:hover, &:focus {
+    background-color: $hover-color;
+    box-shadow: 0 4px 6px rgba(color.adjust($bg-color, $lightness: -30%), 0.4);
+  }
+}
+
+// Ana Layout Stilleri
+.admin-layout {
+  display: flex;
+  height: 100vh;
+  background: $light;
+  
+  // Yan Menü
+  .sidenav {
+    width: 280px;
+    background: linear-gradient(180deg, $dark 0%, $dark-secondary 100%);
+    color: rgba($white, 0.85);
+    display: flex;
+    flex-direction: column;
+    box-shadow: $shadow;
+    overflow-y: auto;
+    
+    // Dekoratif Üst Çizgi
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: $primary;
+      z-index: 3;
+    }
+    
+    // Başlık Bölümü (Admin)
+    &__header {
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid rgba($white, 0.05);
+      
+      .sidenav__icon {
+        font-size: 1.75rem;
+        color: $primary;
+        text-shadow: 0 0 10px rgba($primary, 0.4);
+      }
+      
+      .sidenav__greeting {
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+    }
+    
+    // Material Nav List Stillendirilmesi
+    ::ng-deep .mat-nav-list {
+      padding: 0.5rem 0;
+      
+      a.mat-list-item, a.mat-mdc-list-item {
+        height: 50px;
+        margin: 4px 12px;
+        border-radius: $border-radius;
+        color: rgba($white, 0.75);
+        overflow: hidden;
+        position: relative;
+        transition: background-color 0.3s, color 0.3s;
+        
+        // Menü Öğeleri İçin Hover Efekti
+        &:hover {
+          background-color: rgba($white, 0.08);
+          color: $white;
+          
+          i {
+            color: $primary;
+          }
+        }
+        
+        // AKTİF MENÜ ÖĞESİ STİLİ - GÜÇLÜ GÖSTERGE EKLE 
+        &.active,
+        &.mdc-list-item--activated {
+          background-color: $primary !important; // Arka plan rengini belirgin yap
+          color: $white !important;
+          font-weight: 500;
+          box-shadow: 0 4px 10px rgba($primary, 0.4);
+          transform: translateX(4px); // Hafif sağa doğru hareket efekti ekle
+          
+          // Derinlik efekti için gölge
+          &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            box-shadow: inset 0 0 0 1px rgba($white, 0.2);
+            border-radius: $border-radius;
+          }
+          
+          i {
+            color: $white !important;
+            transform: scale(1.2); // İkonu hafifçe büyüt
+          }
+          
+          // Sol kenar çizgisi ekleyin
+          &::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: $primary;
+            border-radius: 0 3px 3px 0;
+          }
+          
+          // Materyal mdc sınıflarını hedefleyin (Angular Material 15+)
+          .mdc-list-item__content,
+          .mdc-list-item__primary-text,
+          .mat-mdc-list-item-unscoped-content {
+            color: $white !important;
+          }
+        }
+        
+        i {
+          font-size: 1.2rem;
+          width: 24px;
+          margin-right: 12px;
+          color: rgba($white, 0.5);
+          transition: all 0.3s;
+        }
+        
+        span {
+          font-size: 0.95rem;
+        }
+      }
+    }
+    
+    // İade Yönetimi Özel Menüsü
+    &__menu {
+      margin-top: 0.5rem;
+      padding: 0.5rem 0;
+      border-top: 1px solid rgba($white, 0.05);
+      
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        
+        .nav-item {
+          a {
+            display: flex;
+            align-items: center;
+            padding: 0.65rem 1.5rem;
+            margin: 4px 12px;
+            border-radius: $border-radius;
+            color: rgba($white, 0.75);
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s;
+            position: relative;
+            overflow: hidden;
+            
+            &:hover {
+              background-color: rgba($white, 0.05);
+              color: $white;
+              
+              i {
+                color: $warning;
+              }
+            }
+            
+            // AKTİF İADE YÖNETİMİ STİLİ
+            &.active {
+              background-color: $warning !important; // İade menüsü için farklı renk
+              color: $white !important;
+              font-weight: 500;
+              box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+              
+              // Derinlik efekti için gölge
+              &::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                box-shadow: inset 0 0 0 1px rgba($white, 0.2);
+                border-radius: $border-radius;
+                pointer-events: none;
+              }
+              
+              i {
+                color: $white !important;
+              }
+              
+              // Küçük üçgen işaretle aktif menüyü göster
+              &::before {
+                content: '';
+                position: absolute;
+                right: -6px;
+                top: calc(50% - 6px);
+                width: 0;
+                height: 0;
+                border-style: solid;
+                border-width: 6px 0 6px 6px;
+                border-color: transparent transparent transparent $warning;
+              }
+            }
+            
+            i {
+              font-size: 1.2rem;
+              width: 24px;
+              margin-right: 12px;
+              color: rgba($white, 0.5);
+              transition: color 0.2s;
+            }
+            
+            span {
+              font-size: 0.95rem;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  // Ana İçerik Alanı
+  .main-content {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    background: $light;
+  }
+}
+
+// İade Yönetimi için özel stiller
+.refund-management {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $dark;
+      margin: 0;
+    }
+    
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+  }
+  
+  &__filters {
+    background: $white;
+    padding: 1.25rem;
+    border-radius: $border-radius;
+    box-shadow: $shadow;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      label {
+        font-size: 0.9rem;
+        color: $secondary;
+        font-weight: 600;
+      }
+      
+      select, input {
+        border: 1px solid $secondary;
+        border-radius: $border-radius;
+        padding: 0.5rem;
+        background: $white;
+        color: $dark;
+      }
+    }
+    
+    .filter-buttons {
+      margin-left: auto;
+      display: flex;
+      gap: 0.5rem;
+      
+      button {
+        padding: 0.5rem 1rem;
+        border-radius: $border-radius;
+        font-weight: 600;
+        cursor: pointer;
+        @include hover-state;
+        
+        &.apply {
+          @include button-style($primary, $white, $primary-dark);
+        }
+        
+        &.reset {
+          @include button-style($light, $dark, color.adjust($light, $lightness: -5%));
+        }
+      }
+    }
+  }
+
+  &__table {
+    background: $white;
+    border-radius: $border-radius;
+    box-shadow: $shadow;
+    overflow: hidden;
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      
+      th {
+        text-align: left;
+        padding: 1.25rem 1rem;
+        background: color.adjust($primary, $lightness: 35%);
+        color: $dark;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          height: 2px;
+          background: linear-gradient(90deg, $primary, transparent);
+          opacity: 0.5;
+        }
+      }
+      
+      tr {
+        border-bottom: 1px solid rgba($dark, 0.05);
+        transition: background $transition-speed;
+        
+        &:hover {
+          background: rgba($primary, 0.02);
+        }
+      }
+      
+      td {
+        padding: 1rem;
+        color: $dark;
+        
+        .status {
+          display: inline-block;
+          padding: 0.35rem 0.75rem;
+          border-radius: 50px;
+          font-size: 0.8rem;
+          font-weight: 600;
+          text-align: center;
+          
+          &.requested {
+            background-color: rgba($warning, 0.15);
+            color: color.adjust($warning, $lightness: -25%);
+          }
+          
+          &.approved {
+            background-color: rgba($success, 0.15);
+            color: color.adjust($success, $lightness: -15%);
+          }
+          
+          &.rejected {
+            background-color: rgba($danger, 0.15);
+            color: color.adjust($danger, $lightness: -15%);
+          }
+          
+          &.completed {
+            background-color: rgba($primary, 0.15);
+            color: color.adjust($primary, $lightness: -15%);
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive Tasarım
+@media (max-width: 992px) {
+  .admin-layout {
+    flex-direction: column;
+    
+    .sidenav {
+      width: 240px;
+      height: auto;
+      overflow-y: visible;
+      
+      &__header {
+        padding: 1rem;
+        flex-direction: row;
+        justify-content: center;
+        gap: 1rem;
+        
+        .sidenav__icon {
+          margin-bottom: 0;
+          font-size: 2rem;
+        }
+      }
+      
+      ::ng-deep .mat-nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        
+        a.mat-list-item {
+          width: auto;
+          flex: 1 0 auto;
+          margin: 0.3rem;
+          min-width: 120px;
+          justify-content: center;
+        }
+      }
+      
+      &__menu {
+        margin-top: 0.5rem;
+        padding-top: 0.5rem;
+        
+        ul {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          
+          .nav-item {
+            a {
+              padding: 0.5rem 1rem;
+              justify-content: center;
+              margin: 0.3rem;
+              min-width: 120px;
+            }
+          }
+        }
+      }
+    }
+    
+    .main-content {
+      padding: 1rem;
+    }
+  }
+  
+  .refund-management {
+    &__header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      
+      .actions {
+        width: 100%;
+      }
+    }
+    
+    &__filters {
+      flex-direction: column;
+      align-items: flex-start;
+      
+      .filter-buttons {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 1rem;
+        justify-content: space-between;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-layout {
+    .sidenav {
+      width: 70px;
+      overflow-x: hidden;
+      
+      &__header {
+        padding: 1rem 0;
+        justify-content: center;
+        flex-direction: column;
+        
+        .sidenav__icon {
+          margin-right: 0;
+        }
+        
+        .sidenav__greeting {
+          display: none;
+        }
+      }
+      
+      ::ng-deep .mat-nav-list {
+        a.mat-list-item, a.mat-mdc-list-item {
+          margin: 4px 8px;
+          justify-content: center;
+          padding: 0;
+          
+          i {
+            margin-right: 0;
+          }
+          
+          span {
+            display: none;
+          }
+        }
+      }
+      
+      &__menu {
+        ul {
+          .nav-item {
+            a {
+              margin: 4px 8px;
+              justify-content: center;
+              padding: 0.65rem 0;
+              
+              i {
+                margin-right: 0;
+              }
+              
+              span {
+                display: none;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Animasyonlar
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.main-content {
+  animation: fadein 0.3s ease-out;
+}

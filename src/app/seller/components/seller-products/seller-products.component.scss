@@ -1,0 +1,200 @@
+@use "sass:color";
+.admin-products-page {
+  padding: 2rem;
+  background-color: #1e1e2f;
+  color: #fff;
+  border-radius: 8px;
+
+  .header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  .add-product-btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+
+    i {
+      font-size: 16px;
+    }
+
+    &:hover {
+      background-color: #3e8e41;
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+  }
+
+  .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #2c2c3e;
+    border-radius: 6px;
+    overflow: hidden;
+
+    th,
+    td {
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    thead {
+      background-color: #3a3a4d;
+      th {
+        color: #ccc;
+        font-weight: 600;
+        font-size: 14px;
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #444;
+
+      &:hover {
+        background-color: #3e3e50;
+      }
+    }
+
+    .product-img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      border-radius: 4px;
+      background-color: #fff;
+    }
+
+    .price {
+      color: #00ff99;
+      font-weight: bold;
+    }
+
+    .btn-edit,
+    .btn-delete {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s ease-in-out;
+    }
+
+    .btn-edit {
+      background-color: #4caf50;
+      color: #fff;
+      margin-right: 8px;
+
+      &:hover {
+        background-color: #45a049;
+      }
+    }
+
+    .btn-delete {
+      background-color: #f44336;
+      color: #fff;
+
+      &:hover {
+        background-color: #d32f2f;
+      }
+    }
+  }
+
+  .no-products {
+    padding: 2rem;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+
+    p {
+      color: #aaa;
+    }
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #4CAF50;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: #fff;
+    font-size: 1rem;
+  }
+}
+
+.error-message {
+  background-color: rgba(220, 53, 69, 0.1);
+  border-left: 4px solid #dc3545;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  i {
+    color: #dc3545;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: #dc3545;
+    margin-bottom: 1rem;
+  }
+
+  .retry-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: color.adjust(#dc3545, $lightness: -10%);
+    }
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

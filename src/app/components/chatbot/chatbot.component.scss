@@ -1,0 +1,532 @@
+// Renk paleti ve stil değişkenleri
+:host {
+  --s2-dark-bg: #1a1a1a;
+  --s2-green: #0a7138;
+  --s2-green-hover: #0e9a4c;
+  --s2-light-green-text: #20c20e;
+  --s2-cream: #e8e6d9;
+  --s2-bubble-gray: #2c2c2e;
+  --s2-border-green: #1a8347;
+  --s2-user-green: #0a7138;
+  --s2-bot-gray: #404040;
+  --s2-light-gray-text: #b0b3b8;
+
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+// YENİ: Saat gösterimi için stiller
+.timestamp-container {
+  display: flex;
+  margin-top: 4px;
+
+  &.user {
+    justify-content: flex-end;
+    margin-right: 8px; // Kullanıcı mesajlarında sağda küçük bir boşluk
+  }
+
+  &.bot {
+    justify-content: flex-start;
+    // Avatar (32px) ve boşluk (8px) kadar içeriden başlatarak hizala
+    padding-left: 40px;
+  }
+}
+
+.message-timestamp {
+  font-size: 0.75em;
+  color: var(--s2-light-gray-text);
+  opacity: 0.8;
+}
+
+// Logo butonu
+.chat-fab {
+  background-color: var(--s2-green);
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  border: 2px solid var(--s2-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s;
+  padding: 5px;
+  z-index: 100000;
+
+  // YENİ: Animasyonu buraya ekliyoruz
+  animation: pulse-animation 1.5s infinite;
+
+  &:hover {
+    animation: none;
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(32, 194, 14, 0.35);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+}
+
+// Sohbet penceresi
+.chat-window {
+  // YENİ: Chatbot'u büyütmek için bu değerleri artırın
+  width: 580px;
+  height: 650px;
+  // ---
+  background: var(--s2-dark-bg);
+  border-radius: 16px;
+  border: 1px solid var(--s2-border-green);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slide-up 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// Başlık
+.chat-header {
+  background-color: #242526;
+  color: var(--s2-cream);
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--s2-border-green);
+  flex-shrink: 0;
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--s2-green);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.1em;
+    font-weight: 600;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+    transition: all 0.2s ease;
+    color: var(--s2-cream);
+
+    &:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+
+  .reset-btn .material-symbols-outlined {
+    font-size: 24px;
+  }
+
+  .minimize-btn {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 16px;
+      height: 2.5px;
+      background-color: var(--s2-cream);
+      border-radius: 2px;
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+// Mesaj alanı
+.chat-body {
+  flex-grow: 1;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--s2-green);
+    border-radius: 4px;
+    border: 2px solid var(--s2-dark-bg);
+  }
+}
+
+.message-row-wrapper {
+  animation: message-fade-in 0.5s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+@keyframes message-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+
+  &.user {
+    justify-content: flex-end;
+  }
+
+  &.bot {
+    justify-content: flex-start;
+  }
+}
+
+.bot-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-bottom: 5px;
+}
+
+.message-bubble {
+  padding: 12px 16px;
+  border-radius: 18px;
+  max-width: 100%;
+  word-wrap: break-word;
+  font-size: 0.95em;
+  position: relative;
+
+  &.user {
+    background: var(--s2-user-green);
+    color: white;
+    border-bottom-right-radius: 5px;
+  }
+
+  &.bot {
+    background: var(--s2-bot-gray);
+    color: var(--s2-cream);
+    border-bottom-left-radius: 5px;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: -10px;
+    right: -5px;
+    background: #3a3b3c;
+    border: 1px solid #4a4b4c;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--s2-cream);
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    .material-symbols-outlined {
+      font-size: 16px;
+    }
+  }
+
+  &:hover .copy-btn {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Öneri Butonları Stilleri
+.suggestions-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-left: 40px;
+  margin-top: 10px;
+}
+
+.suggestion-chip {
+  background-color: transparent;
+  border: 1px solid var(--s2-green);
+  color: var(--s2-cream);
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+
+  &:hover {
+    background-color: var(--s2-green);
+    color: white;
+  }
+}
+
+// Markdown içeriği için stiller
+.markdown-content {
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: var(--s2-light-green-text);
+    text-decoration: underline;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  ul,
+  ol {
+    padding-left: 20px;
+    margin: 10px 0 0 0;
+  }
+
+  pre {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 12px;
+    border-radius: 8px;
+    font-family: "Courier New", Courier, monospace;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin-top: 10px;
+  }
+}
+
+// "Yazıyor..." Animasyonu stilleri
+.typing-indicator {
+  animation: message-fade-in 0.5s cubic-bezier(0.25, 1, 0.5, 1) both;
+
+  .message-bubble {
+    background-color: var(--s2-bot-gray);
+    padding: 14px 18px;
+    display: inline-block;
+  }
+}
+
+.typing-animation {
+  display: flex;
+  align-items: center;
+  height: 10px;
+
+  span {
+    height: 8px;
+    width: 8px;
+    margin: 0 2px;
+    background-color: var(--s2-light-gray-text);
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: typing-fade 1.2s infinite;
+
+    &:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    &:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+  }
+}
+
+@keyframes typing-fade {
+  0% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+
+  100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+}
+
+// Mesaj Yazma Alanı (Footer)
+.chat-footer {
+  padding: 8px 15px 12px;
+  background: #242526;
+  border-top: 1px solid var(--s2-border-green);
+  flex-shrink: 0;
+
+  // YENİ: MARKA YAZISI İÇİN STİLLER
+  .chat-branding {
+    text-align: center;
+    font-size: 0.75em;
+    color: var(--s2-light-gray-text); // Mevcut soluk metin rengini kullanıyoruz
+    opacity: 0.6; // Biraz daha soluk hale getirmek için
+    margin-bottom: 8px; // Metin giriş alanıyla arasına boşluk koymak için
+
+    strong {
+      font-weight: 600; // Kalın yazı için
+    }
+  }
+
+  .input-wrapper {
+    flex-grow: 1;
+    display: flex;
+    // YENİ: Dikey hizalamayı belirgin bir şekilde ayarlıyoruz.
+    // Elemanları dikeyde başlangıç noktasına hizalar.
+    align-items: flex-start;
+    background-color: var(--s2-bubble-gray);
+    border: 1px solid transparent;
+    border-radius: 24px;
+    padding: 0 8px 0 16px;
+    transition: border-color 0.2s ease;
+
+    &:focus-within {
+      border-color: var(--s2-green);
+    }
+
+    textarea {
+      flex-grow: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      line-height: 1.5;
+      // YENİ: Padding'i textarea'nın kendisi için ayarlıyoruz.
+      // 10px üst/alt, 0 sağ/sol.
+      padding: 10px 0;
+      margin: 0;
+      font-size: 1em;
+      color: var(--s2-cream);
+      resize: none;
+      overflow-y: auto;
+      max-height: 100px;
+
+      &::placeholder {
+        color: var(--s2-light-gray-text);
+      }
+
+      &::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: var(--s2-green);
+        border-radius: 3px;
+      }
+    }
+
+    button {
+      margin-top: 6px;
+      background: var(--s2-green);
+      border: none;
+      color: var(--s2-cream);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      transition: background-color 0.2s, transform 0.2s;
+      flex-shrink: 0;
+
+      .material-symbols-outlined {
+        display: none;
+      }
+
+      // YENİ: Material Icons'un düzgün görünmesini sağlıyoruz.
+      .material-symbols-outlined {
+        // 'display: none' kuralını siliyoruz veya 'initial' olarak eziyoruz.
+        display: initial;
+        font-size: 22px; // İkonun boyutunu ayarlıyoruz
+      }
+
+      &:hover:not(:disabled) {
+        background: var(--s2-green-hover);
+        transform: scale(1.1);
+      }
+
+      &:disabled {
+        background-color: #555;
+        // İkon renginin de değişmesi için butonun metin rengini ayarlıyoruz.
+        // Material Icons, metin rengini (color) devralır.
+        color: #888;
+        cursor: not-allowed;
+        transform: scale(1);
+      }
+    }
+  }
+}
+
+// YENİ: 'Kalp atışı' animasyonunu tanımlıyoruz
+@keyframes pulse-animation {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  }
+
+  50% {
+    transform: scale(1.05); // Hafifçe büyüt
+    box-shadow: 0 6px 25px rgba(10, 113, 56, 0.4); // Gölgeyi de belirginleştir
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  }
+}

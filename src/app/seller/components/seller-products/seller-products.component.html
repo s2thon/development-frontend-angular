@@ -1,0 +1,85 @@
+<!-- src/app/seller/components/seller-products/seller-products.component.html -->
+<div class="admin-products-page">
+  <div class="products-container">
+    <div class="header-actions">
+      <h2>Ürünlerim</h2>
+
+      <!-- Yeni Ürün Ekle Butonu -->
+      <button class="add-product-btn" (click)="navigateToAddProduct()">
+        <i class="fas fa-plus-circle"></i> Yeni Ürün Ekle
+      </button>
+    </div>
+
+    <!-- Loading durumu -->
+    <div *ngIf="loading" class="loading-container">
+      <div class="spinner"></div>
+      <p>Ürünler yükleniyor...</p>
+    </div>
+
+    <!-- Hata mesajı -->
+    <div *ngIf="error" class="error-message">
+      <i class="fas fa-exclamation-triangle"></i>
+      <p>{{ error }}</p>
+      <button (click)="loadProducts()" class="retry-btn">Tekrar Dene</button>
+    </div>
+
+    <!-- Ürün tablosu -->
+    <div *ngIf="!loading && !error" class="products-table-container">
+      <div *ngIf="products.length === 0" class="no-products">
+        <p>
+          Henüz ürününüz bulunmuyor. "Yeni Ürün Ekle" butonuna tıklayarak ürün
+          ekleyebilirsiniz.
+        </p>
+      </div>
+
+      <table *ngIf="products.length > 0" class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let p of products">
+            <td>{{ p.id }}</td>
+            <td>
+              <img
+                [src]="
+                  p.imageUrl ||
+                  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAPFBMVEXm5ub////l5eX4+Pjo6Oj8/Pzr6+vv7+/z8/P19fXi4uL6+vowMDDR0dGjo6OQkJB6enpISEgZGRkAAABlEZAyAAABDUlEQVR4nO3Wi3KCQBAEUFgXkKcK//+tMcYYF9IdM5XOVPc5C1XT093sDgEAAAAAAAAAAAAAAMA/Yt2rlnJXnaTvutPlrJS7OElbfqplW8pdnaQumer0VHf5zL/EctNnLlJ8Kud259cubQ9JbYoL2Xblr6Y16so0mtK02laXnOUibX8xTurWcZC1SdpkltNz79KzzDLKKOvIrL22R+fSZB+ZbJW0jCzn0wnGPPOX4f6ULOtxa7Pcnv3UzC/TE1fL6WR5jn+w+ozk+uXp3nr+NE/zU5bp7Xr4/C5Je3w1W/nnfvtZbh9LP8OafEeWt7VHlnYjF6tSfl3vNrWk5z99JgEAAAAAAAAAAAAAAH7HGzqWEUdPRVuxAAAAAElFTkSuQmCC'
+                "
+                alt="{{ p.name }}"
+                class="product-img"
+                (error)="handleImageError($event)"
+              />
+            </td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.price | currency }}</td>
+            <td>{{ p.stock }}</td>
+            <td class="actions">
+              <button
+                class="edit-btn"
+                *ngIf="p.id !== undefined"
+                (click)="editProduct(p.id!)"
+              >
+                <i class="fas fa-edit"></i>
+              </button>
+              <button
+                class="delete-btn"
+                *ngIf="p.id !== undefined"
+                (click)="deleteProduct(p.id!)"
+              >
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

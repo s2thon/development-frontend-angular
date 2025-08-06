@@ -1,0 +1,59 @@
+<div class="dashboard-container">
+  <h2>Welcome, {{ sellerName }}!</h2>
+
+  <!-- Loading state -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading dashboard data...</p>
+  </div>
+
+  <!-- Error state -->
+  <div *ngIf="error && !loading" class="error">
+    <p>{{ error }}</p>
+    <div class="error-actions">
+      <button (click)="reloadDashboard()">Try Again</button>
+
+      <!-- Oturum hatası varsa login butonu göster -->
+      <button
+        *ngIf="error.includes('giriş')"
+        (click)="goToLogin()"
+        class="login-btn"
+      >
+        Login Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Dashboard stats -->
+  <div *ngIf="!loading && !error" class="dashboard-stats">
+    <div class="stat-card products">
+      <div class="stat-icon">
+        <i class="fas fa-box"></i>
+      </div>
+      <div class="stat-content">
+        <h3>Total Products</h3>
+        <p>{{ stats.totalProducts }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card orders">
+      <div class="stat-icon">
+        <i class="fas fa-clock"></i>
+      </div>
+      <div class="stat-content">
+        <h3>Pending Orders</h3>
+        <p>{{ stats.pendingOrders }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card revenue">
+      <div class="stat-icon">
+        <i class="fas fa-dollar-sign"></i>
+      </div>
+      <div class="stat-content">
+        <h3>Sales This Month</h3>
+        <p>{{ stats.monthlyRevenue | currency : "TRY" : "₺" }}</p>
+      </div>
+    </div>
+  </div>
+</div>

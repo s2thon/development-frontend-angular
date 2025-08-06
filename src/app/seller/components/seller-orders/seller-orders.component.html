@@ -1,0 +1,87 @@
+<!-- src/app/seller/components/seller-orders/seller-orders.component.html -->
+
+<div class="orders-container">
+  <h2>Orders Management</h2>
+  
+  <!-- Loading spinner -->
+  <div *ngIf="loading" class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Loading orders...</p>
+  </div>
+  
+  <!-- Error message -->
+  <div *ngIf="error" class="error-message">
+    <p>{{ error }}</p>
+    <button (click)="fetchOrders()">Try Again</button>
+  </div>
+  
+  <!-- No orders message -->
+  <div *ngIf="!loading && !error && orders.length === 0" class="no-orders">
+    <p>You don't have any orders yet.</p>
+  </div>
+  
+  <!-- Orders table -->
+  <div *ngIf="!loading && !error && orders.length > 0" class="orders-table-container">
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Date</th>
+          <th>Customer</th>
+          <th>Products</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td class="id">#{{ order.id }}</td>
+          <td class="date">{{ order.orderDate | date:'medium' }}</td>
+          <td class="customer">{{ order.customerName }}</td>
+          <td class="items">
+            <div class="item-thumbnails">
+              <div *ngIf="order.items && order.items.length > 0" class="item-list">
+                <div *ngFor="let item of order.items" class="item-thumbnail">
+                  <img [src]="item.imageUrl" (error)="handleImageError($event)" alt="Product" />
+                  <div class="item-details">
+                    <span class="item-name">{{ item.productName }}</span>
+                    <span class="item-qty">x{{ item.quantity }}</span>
+                  </div>
+                </div>
+              </div>
+              <div *ngIf="!order.items || order.items.length === 0" class="no-items">
+                No items
+              </div>
+            </div>
+          </td>
+          <td class="price">${{ order.totalAmount| number:'1.2-2' }}</td>
+          <td>
+            <!-- Status badge conditionally shows different styles -->
+            <span class="status-badge" [ngClass]="getStatusClass(order.status)">
+              {{ formatStatus(order.status) }}
+            </span>
+          </td>
+          <td class="actions">
+            <!-- Action Buttons -->
+            <div class="action-buttons" *ngIf="isPendingApproval(order.status)">
+              <button class="approve" (click)="onApprove(order)">Approve</button>
+              <!-- data-testid ekleyerek kolay tanımlanabilir -->
+              <button class="reject" (click)="onReject(order)" data-testid="reject-button">Reject</button>
+            </div>
+            
+            <!-- For approved orders -->
+            <div *ngIf="isApproved(order.status)" class="status-text approved">
+              Approved
+            </div>
+            
+            <!-- For rejected orders -->
+            <div *ngIf="isRejected(order.status)" class="status-text rejected">
+              Rejected
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

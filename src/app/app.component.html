@@ -1,0 +1,210 @@
+<app-toast></app-toast>
+<div [ngClass]="{ 'navbar-scrolled': isScrolled }">
+  <app-navbar></app-navbar>
+</div>
+<!-- Ana içerik alanı için min-height ekledik -->
+<div class="main-content">
+  <router-outlet></router-outlet>
+</div>
+
+<app-chatbot *ngIf="isUser"></app-chatbot>
+
+<!-- Footer Betting Banner -->
+<div class="betting-banner">
+  <div class="banner-content">
+    <div class="left-side">
+      <div class="bitcoin-logo">
+        <i class="fab fa-bitcoin"></i>
+      </div>
+      <div class="banner-text">
+        <h3>CRYPTO BETTING EXCLUSIVE!</h3>
+        <p>🔥 100% BONUS UP TO 1 BTC + 50 FREE SPINS 🔥</p>
+        <p class="small-text">
+          New players only. 18+. Terms & conditions apply.
+        </p>
+      </div>
+    </div>
+    <div class="cta-area">
+      <div class="bonus-badge">
+        <span class="pulse-animation">5 BTC</span>
+        <span class="badge-text">WELCOME PACKAGE</span>
+      </div>
+      <button class="bet-now-btn">
+        BET NOW
+        <i class="fas fa-angle-right"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Ana içerik için min-height ekliyoruz */
+  .main-content {
+    min-height: calc(
+      100vh - 150px
+    ); /* Ekran yüksekliğinden banner yüksekliğini çıkarıyoruz */
+    padding-bottom: 20px; /* Banner ile içerik arasında boşluk bırakıyoruz */
+  }
+
+  /* Bitcoin Betting Banner */
+  .betting-banner {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #1a1f2c, #121318);
+    border-top: 3px solid #f7931a; /* Bitcoin orange */
+    padding: 0.5rem 1rem;
+    z-index: 500;
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.5);
+  }
+
+  .betting-banner .banner-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .betting-banner .banner-content {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+
+  .betting-banner .left-side {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .betting-banner .bitcoin-logo {
+    font-size: 2.5rem;
+    color: #f7931a;
+    animation: pulse 2s infinite;
+  }
+
+  .betting-banner .bitcoin-logo i {
+    display: block;
+  }
+
+  .betting-banner .banner-text h3 {
+    color: white;
+    font-size: 1.2rem;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .betting-banner .banner-text p {
+    color: #ffcc29;
+    font-size: 0.95rem;
+    margin: 0.3rem 0 0 0;
+    font-weight: 600;
+  }
+
+  .betting-banner .banner-text .small-text {
+    color: #6c757d;
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  .betting-banner .cta-area {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 480px) {
+    .betting-banner .cta-area {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+
+  .betting-banner .bonus-badge {
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(221, 36, 118, 0.4);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .betting-banner .bonus-badge .pulse-animation {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    animation: textPulse 1.5s infinite;
+  }
+
+  .betting-banner .bonus-badge .badge-text {
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 500;
+    margin-top: -0.2rem;
+  }
+
+  .betting-banner .bet-now-btn {
+    background: linear-gradient(to right, #f7931a, #ff9a44);
+    color: #1a1f2c;
+    font-weight: 700;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(247, 147, 26, 0.4);
+  }
+
+  .betting-banner .bet-now-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(247, 147, 26, 0.6);
+  }
+
+  .betting-banner .bet-now-btn:hover i {
+    transform: translateX(3px);
+  }
+
+  .betting-banner .bet-now-btn i {
+    transition: transform 0.2s ease;
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes textPulse {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+</style>

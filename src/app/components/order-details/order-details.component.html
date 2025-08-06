@@ -1,0 +1,126 @@
+<div class="order-details">
+  <!-- Loading durumu -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Sipariş detayları yükleniyor...</p>
+  </div>
+  
+  <!-- Hata durumu -->
+  <div *ngIf="!loading && error" class="error-message">
+    <p>{{ error }}</p>
+  </div>
+  
+  <!-- Sipariş detayları -->
+  <div *ngIf="!loading && !error && order">
+    <!-- Sipariş başlığı -->
+    <div class="order-header">
+      <div class="order-title">
+        <h2>Sipariş #{{ order.id }}</h2>
+        <div class="order-date">{{ order.orderDate | date:'dd MMM yyyy' }}</div>
+      </div>
+      <div class="order-status" [ngClass]="getStatusClass(order.status || '')">
+        {{ formatStatus(order.status || '') }}
+      </div>
+    </div>
+    
+    <!-- Sipariş bilgileri -->
+    <div class="order-info">
+      <div class="info-section shipping-address" *ngIf="order.shippingAddress">
+        <h3>Teslimat Adresi</h3>
+        <p><strong>{{ order.shippingAddress?.fullName || 'N/A' }}</strong></p>
+        <p>{{ order.shippingAddress?.address || 'N/A' }}</p>
+        <p>{{ order.shippingAddress?.city || 'N/A' }}, {{ order.shippingAddress?.zipCode || 'N/A' }}</p>
+        <p>{{ order.shippingAddress?.country || 'N/A' }}</p>
+        <p>{{ order.shippingAddress?.phone || 'N/A' }}</p>
+      </div>
+      
+      <div class="info-section payment-info">
+        <h3>Ödeme Bilgileri</h3>
+        <p><strong>Ödeme Yöntemi:</strong> {{ order.payment?.method || 'Kredi Kartı' }}</p>
+        <p><strong>Durum:</strong> {{ order.payment?.status || 'Ödendi' }}</p>
+      </div>
+    </div>
+    
+    <!-- Sipariş ürünleri -->
+    <div class="order-items">
+      <h3>Sipariş İçeriği</h3>
+      <table class="items-table" *ngIf="order.items && order.items.length > 0">
+        <thead>
+          <tr>
+            <th>Ürün</th>
+            <th>Fiyat</th>
+            <th>Adet</th>
+            <th>Toplam</th>
+            <th>İşlem</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of order.items">
+            <td class="product" data-label="Ürün">
+              <div class="product-image">
+                <img [src]="item.productImage" 
+                     [alt]="item.productName" 
+                     (error)="handleImageError($event)">
+              </div>
+              <div class="product-info">
+                <h4>{{ item.productName }}</h4>
+                <div class="variant" *ngIf="item.variant">{{ item.variant }}</div>
+              </div>
+            </td>
+            <td class="price" data-label="Fiyat">₺{{ item.price | number:'1.2-2' }}</td>
+            <td class="quantity" data-label="Adet">{{ item.quantity }}</td>
+            <td class="total" data-label="Toplam">₺{{ (item.price * item.quantity) | number:'1.2-2' }}</td>
+            <td class="actions" data-label="İşlem">
+              <!-- İade işlemleri -->
+              <button 
+                *ngIf="canRequestRefund(item)"
+                (click)="requestRefund(item.id)" 
+                class="btn-refund">
+                <i class="fas fa-exchange-alt"></i> İade Et
+              </button>
+              
+              <div *ngIf="item.refundStatus === 'REQUESTED'" class="refund-status requested">
+                <i class="fas fa-clock"></i> İade İşleniyor
+              </div>
+              
+              <div *ngIf="item.refundStatus === 'APPROVED'" class="refund-status approved">
+                <i class="fas fa-check-circle"></i> İade Onaylandı
+              </div>
+              
+              <div *ngIf="item.refundStatus === 'REJECTED'" class="refund-status rejected">
+                <i class="fas fa-times-circle"></i> İade Reddedildi
+              </div>
+              
+              <div *ngIf="item.refundStatus === 'COMPLETED'" class="refund-status completed">
+                <i class="fas fa-check-double"></i> İade Tamamlandı
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div *ngIf="!order.items || order.items.length === 0" class="no-items">
+        Bu siparişte ürün bulunmamaktadır.
+      </div>
+    </div>
+    
+    <!-- Sipariş toplamı -->
+    <div class="order-totals">
+      <div class="total-row subtotal">
+        <div class="label">Ara Toplam:</div>
+        <div class="value">₺{{ order.subtotal || (order.totalAmount * 0.85) | number:'1.2-2' }}</div>
+      </div>
+      <div class="total-row shipping">
+        <div class="label">Kargo:</div>
+        <div class="value">₺{{ order.shipping || '0.00' }}</div>
+      </div>
+      <div class="total-row tax">
+        <div class="label">KDV:</div>
+        <div class="value">₺{{ order.tax || (order.totalAmount * 0.15) | number:'1.2-2' }}</div>
+      </div>
+      <div class="total-row grand-total">
+        <div class="label">Genel Toplam:</div>
+        <div class="value">₺{{ order.totalAmount | number:'1.2-2' }}</div>
+      </div>
+    </div>
+  </div>
+</div>

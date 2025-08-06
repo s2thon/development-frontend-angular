@@ -1,0 +1,91 @@
+<div *ngIf="product" class="review-page">
+  <div class="product-review-container">
+    <!-- Sol Kolon - Ürün Görseli -->
+    <div class="product-image-column">
+      <img
+        [src]="product.imageUrl"
+        [alt]="product.name"
+        class="product-image"
+      />
+    </div>
+
+    <!-- Sağ Kolon - Ürün Bilgileri ve Yorum Formu -->
+    <div class="product-details-column">
+      <h2>{{ product.name }}</h2>
+      <p class="price">{{ product.price | currency : "TRY" : "₺" }}</p>
+
+      <!-- Ürün Açıklaması -->
+      <div class="product-description">
+        <h4>Description</h4>
+        <p>{{ product.description }}</p>
+      </div>
+
+      <!-- Mevcut Yorumlar -->
+      <div
+        class="existing-reviews"
+        *ngIf="product.reviews && product.reviews.length > 0"
+      >
+        <h4>Previous Reviews</h4>
+        <div class="reviews-scroll">
+          <div *ngFor="let rev of product.reviews" class="review-card">
+            <div class="review-header">
+              <span class="review-user">{{ rev.userName }}</span>
+              <span class="review-rating">{{ rev.rating }} ★</span>
+            </div>
+            <p class="review-comment">{{ rev.comment }}</p>
+            <small class="review-date">{{
+              rev.createdAt | date : "short"
+            }}</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yeni Yorum Ekleme -->
+      <div class="review-form">
+        <h4>Leave a Rating & Comment</h4>
+
+        <!-- Sayısal input yerine görsel yıldız derecelendirme sistemi -->
+        <div class="star-rating">
+          <label>Rating:</label>
+          <div class="stars-container">
+            <div class="stars">
+              <span class="star-rating-text">{{ newRating || 0 }}/5</span>
+              <div class="star-group">
+                <span
+                  *ngFor="let star of [5, 4, 3, 2, 1]"
+                  class="star"
+                  [class.active]="(newRating ?? 0) >= star"
+                  (mouseenter)="hoverRating = star"
+                  (mouseleave)="hoverRating = 0"
+                  (click)="newRating = star"
+                >
+                  <i class="fas fa-star"></i>
+                  <div
+                    class="star-hover-effect"
+                    [class.visible]="hoverRating >= star"
+                  ></div>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <label for="comment">Comment:</label>
+        <textarea
+          id="comment"
+          [(ngModel)]="newComment"
+          name="comment"
+          placeholder="Write your comment..."
+        ></textarea>
+
+        <button (click)="submitFeedback()" class="submit-btn">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading spinner -->
+<div *ngIf="!product" class="loading-state">
+  <div class="spinner"></div>
+  <p>Loading product details...</p>
+</div>

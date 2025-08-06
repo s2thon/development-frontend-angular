@@ -1,0 +1,706 @@
+/* seller-product-form.component.scss */
+.product-form-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: #333;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-weight: 600;
+      color: #555;
+
+      input,
+      textarea {
+        margin-top: 0.5rem;
+        padding: 0.6rem 0.8rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 0.95rem;
+        transition: border-color 0.3s ease;
+
+        &:focus {
+          outline: none;
+          border-color: #007bff;
+        }
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+    }
+
+    .error {
+      color: #d9534f;
+      font-size: 0.9rem;
+      margin-top: -0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+
+      button {
+        flex: 1;
+        padding: 0.75rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+
+        &:first-child {
+          background-color: #007bff;
+          color: white;
+
+          &:hover {
+            background-color: #0056b3;
+          }
+        }
+
+        &:last-child {
+          background-color: #f5f5f5;
+          color: #333;
+
+          &:hover {
+            background-color: #ddd;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Dropdown stillerini düzelt
+select.form-control {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #ced4da;
+  border-radius: 0.25rem;
+  background-color: white;
+  color: #212529;
+  height: 40px; // Yüksekliği sabitleyebilirsiniz
+  appearance: auto; // Bu native dropdown görünümünü korur
+  z-index: 100; // Üstte görünmesini sağlar
+  position: relative;
+
+  option {
+    padding: 10px;
+    background-color: white;
+    color: #212529;
+  }
+}
+
+// Dropdown açık olduğunda stillendirme
+select.form-control:focus {
+  border-color: #80bdff;
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+// Kategori seçim alanı için özel stillemeler
+.form-group {
+  margin-bottom: 1.5rem;
+
+  select.form-control {
+    display: block;
+    width: 100%;
+    height: 38px;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+    &:focus {
+      border-color: #86b7fe;
+      outline: 0;
+      box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+
+    // Dropdown içerisindeki seçenekleri görünür hale getirmek için
+    option {
+      padding: 8px;
+      color: #212529;
+      background-color: #fff;
+    }
+  }
+}
+
+// Yükleniyor göstergesi için stil
+.loading-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: #6c757d;
+
+  &::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #3498db;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Bu stilleri seller-product-form.component.scss dosyasının sonuna ekleyin */
+
+// Fiyat ve Stok'u yan yana getirmek için
+.row {
+  display: flex;
+  gap: 1rem;
+  .col {
+    flex: 1;
+  }
+}
+
+// AI Butonları için genel stil
+.ai-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #6c5ce7, #74b9ff);
+  color: white;
+  margin-top: 8px;
+  align-self: flex-start; // Açıklama alanında sola yaslı kalması için
+
+  &.wide {
+    width: 100%;
+    padding: 12px;
+  }
+
+  &:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Yeni Görsel Bölümü
+.image-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px dashed #ddd;
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: #fcfcfc;
+}
+
+.separator {
+  text-align: center;
+  font-weight: bold;
+  color: #aaa;
+}
+
+// Önizleme alanı
+.preview-container {
+  border: 1px solid #eee;
+  border-radius: 5px;
+  padding: 10px;
+  background-color: #f1f2f6;
+  text-align: center;
+
+  &.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 150px;
+  }
+
+  img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 5px;
+    object-fit: contain;
+  }
+}
+
+// Spinner animasyonu
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+// Yükleniyor spinner'ı için merkezi animasyon
+.loading-spinner .spinner {
+  border-top-color: #3498db;
+  border-color: #f3f3f3;
+}
+
+/* Ana Form Konteyneri ve Genel Stiller */
+.product-form-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: #333;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    color: #555;
+  }
+
+  input,
+  textarea,
+  select {
+    margin-top: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    width: 100%;
+    transition: border-color 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .error {
+    color: #d9534f;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      padding: 0.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+
+      &[type="submit"] {
+        background-color: #007bff;
+        color: white;
+        &:hover:not(:disabled) {
+          background-color: #0056b3;
+        }
+        &:disabled {
+          background-color: #a0c3e6;
+          cursor: not-allowed;
+        }
+      }
+
+      &[type="button"] {
+        background-color: #f5f5f5;
+        color: #333;
+        &:hover {
+          background-color: #ddd;
+        }
+      }
+    }
+  }
+}
+
+/* Kategori Dropdown Alanı */
+.form-group {
+  label {
+    margin-bottom: 0; // input/select zaten margin-top'a sahip
+  }
+}
+
+/* Fiyat ve Stok'u yan yana getirmek için */
+.row {
+  display: flex;
+  gap: 1.25rem;
+  .col {
+    flex: 1;
+  }
+}
+
+/* ===================================================================== */
+/* AI ÖZELLİKLERİ İÇİN STİLLER */
+/* ===================================================================== */
+
+/* AI Butonları için genel stil */
+.ai-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #6c5ce7, #74b9ff);
+  color: white;
+  margin-top: 0.5rem;
+  align-self: flex-start;
+
+  &.wide {
+    width: 100%;
+    padding: 12px;
+  }
+
+  &:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Görsel Bölümü */
+.image-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px dashed #ddd;
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: #fcfcfc;
+}
+
+.separator {
+  text-align: center;
+  font-weight: bold;
+  color: #aaa;
+}
+
+/* Görsel Önizleme Alanı */
+.preview-container {
+  border: 1px solid #eee;
+  border-radius: 5px;
+  padding: 10px;
+  background-color: #f1f2f6;
+  text-align: center;
+
+  &.loading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    min-height: 150px;
+    color: #6c757d;
+  }
+
+  img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 5px;
+    object-fit: contain;
+  }
+}
+
+/* Genel Spinner Animasyonu */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+// AI butonları içindeki spinner
+.ai-button .spinner {
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+}
+
+// "Ekle" butonu içindeki spinner
+.form-actions button[type="submit"] .spinner {
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+}
+
+// Preview loading içindeki spinner
+.preview-container.loading .spinner {
+  width: 24px;
+  height: 24px;
+  border-color: #f3f3f3;
+  border-top-color: #3498db;
+}
+
+/* ===================================================================== */
+/* FİYAT ANALİZİ MODALI İÇİN YENİ VE DÜZELTİLMİŞ STİLLER */
+/* ===================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background: white;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 550px;
+  animation: slideIn 0.3s ease-out;
+  color: #343a40; // <-- Varsayılan metin rengi eklendi
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    h3 {
+      margin: 0;
+      color: #333;
+      font-size: 1.4rem;
+    }
+  }
+
+  .status-badge {
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: white;
+
+    &.status-ideal {
+      background-color: #28a745;
+    }
+    &.status-high {
+      background-color: #ffc107;
+      color: #212529;
+    } // <-- Metin rengi eklendi
+    &.status-very-high {
+      background-color: #dc3545;
+    }
+    &.status-very-low {
+      background-color: #17a2b8;
+    }
+  }
+
+  .analysis-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+    text-align: center;
+    .summary-item {
+      display: flex;
+      flex-direction: column;
+      .label {
+        font-size: 0.8rem;
+        color: #6c757d; // <-- Daha koyu gri
+        margin-bottom: 0.25rem;
+        text-transform: uppercase;
+      }
+      .value {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #212529; // <-- Koyu renk
+      }
+      .your-price {
+        color: #007bff;
+      }
+    }
+  }
+
+  .analysis-message {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: left;
+    color: #495057; // <-- Belirgin metin rengi eklendi
+  }
+
+  .recommendation {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    color: #495057; // <-- Belirgin metin rengi eklendi
+    span {
+      font-weight: 700;
+      color: #28a745;
+    }
+  }
+
+  .competitor-info {
+    font-size: 0.8rem;
+    color: #6c757d; // <-- Daha koyu gri
+    display: block;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 1.5rem 0;
+  }
+
+  .question {
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: #495057; // <-- Belirgin metin rengi eklendi
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+
+    button {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: #007bff; // Buton renklerini formdakilerle eşleştirdim
+      color: white;
+      &:hover {
+        background-color: #0056b3;
+      }
+    }
+
+    .btn-secondary {
+      background-color: #6c757d; // Buton renklerini formdakilerle eşleştirdim
+      color: white;
+      &:hover {
+        background-color: #5a6268;
+      }
+    }
+  }
+}
+
+/* Animasyonlar (değişiklik yok) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideIn {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

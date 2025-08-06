@@ -1,0 +1,51 @@
+<div class="product-card">
+  <!-- Favori Butonu -->
+  <button
+    class="favorite-btn"
+    (click)="toggleFavorite()"
+    [class.active]="isFavorite"
+  >
+    <i class="fas fa-heart" *ngIf="isFavorite"></i>
+    <i class="far fa-heart" *ngIf="!isFavorite"></i>
+  </button>
+
+  <!-- Kategori Rozeti -->
+  <div class="category-badge">{{ categoryName }}</div>
+
+  <!-- İçerik -->
+  <div class="content" (click)="goToReview()">
+    <img [src]="product.imageUrl" [alt]="product.name" />
+    <h3>{{ product.name }}</h3>
+
+    <!-- Replaced ratings with avgRating or reviews -->
+    <div *ngIf="product.rate && product.rate > 0" class="rating-stars">
+      ⭐ {{ product.rate | number : "1.1-1" }}
+    </div>
+
+    <div *ngIf="!product.rate || product.rate === 0" class="no-rating">
+      No ratings yet
+    </div>
+
+    <p class="price">{{ product.price | currency : "TRY" : "₺" }}</p>
+  </div>
+
+  <!-- Butonlar -->
+  <div class="buttons">
+    <button
+      class="add-to-cart-button"
+      [ngClass]="{ added: addedToCart }"
+      (click)="addToCart()"
+    >
+      <i
+        class="fas"
+        [ngClass]="addedToCart ? 'fa-check-circle' : 'fa-cart-plus'"
+      ></i>
+      {{ addedToCart ? "Added to Cart!" : "Add to Cart" }}
+    </button>
+
+    <button class="review-button" (click)="goToReview()">
+      <i class="fas fa-star"></i>
+      <span>Review</span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,325 @@
+// src/app/admin/components/orders/orders.component.scss
+
+// Admin Orders Sayfası - Dark Mode Tasarım
+
+// Renk Paleti
+$bg-dark: #121212;
+$bg-card: #1e1e24;
+$bg-element: #2d2d35;
+$text-primary: #e0e0e0;
+$text-secondary: #a0a0a0;
+$accent-primary: #7e57c2; // Mor aksan
+$accent-secondary: #03dac6; // Turkuaz vurgu
+$success: #4caf50;
+$warning: #ff9800;
+$danger: #f44336;
+$pending: #bb86fc;
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+$transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+:host {
+  display: block;
+}
+
+mat-card {
+  background: $bg-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin: 2rem;
+  
+  // Dekoratif arka plan vurgusu
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -25%;
+    width: 150%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba($accent-primary, 0.07) 0%, rgba($bg-dark, 0) 70%);
+    z-index: 0;
+    pointer-events: none;
+  }
+  
+  mat-card-title {
+    position: relative;
+    z-index: 1;
+    padding: 1.75rem 2rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: $text-primary;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(90deg, $text-primary, $accent-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 2rem;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, $accent-primary, $accent-secondary);
+      border-radius: 3px;
+    }
+  }
+  
+  mat-card-content {
+    padding: 1.75rem 2rem;
+    position: relative;
+    z-index: 1;
+    
+    // Loading spinner
+    mat-progress-spinner {
+      margin: 3rem auto;
+      ::ng-deep .mat-progress-spinner circle {
+        stroke: $accent-primary;
+      }
+    }
+    
+    .order-list-wrapper {
+      margin-top: 1rem;
+      
+      mat-list {
+        padding: 0;
+        
+        mat-list-item {
+          margin-bottom: 1rem;
+          background: $bg-element;
+          border-radius: $radius-md;
+          overflow: hidden;
+          transition: $transition;
+          height: auto !important;
+          min-height: 72px;
+          
+          &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background: rgba($bg-element, 0.8);
+          }
+          
+          ::ng-deep .mat-list-item-content {
+            padding: 1rem 1.5rem !important;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+          }
+          
+          .order-info {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            flex: 1;
+            
+            strong {
+              font-family: 'Roboto Mono', monospace;
+              font-weight: 600;
+              margin-right: 1rem;
+              color: $accent-secondary;
+              background: rgba($accent-secondary, 0.1);
+              padding: 0.25rem 0.5rem;
+              border-radius: $radius-sm;
+              border: 1px solid rgba($accent-secondary, 0.2);
+            }
+            
+            // Sipariş durumu için badges
+            .status {
+              display: inline-flex;
+              align-items: center;
+              padding: 0.3rem 0.75rem;
+              border-radius: 20px;
+              font-size: 0.8rem;
+              font-weight: 600;
+              margin-left: 0.75rem;
+              
+              &::before {
+                content: '';
+                display: inline-block;
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                margin-right: 6px;
+              }
+              
+              &.pending {
+                background: rgba($pending, 0.15);
+                color: $pending;
+                
+                &::before {
+                  background: $pending;
+                }
+              }
+              
+              &.processing {
+                background: rgba($warning, 0.15);
+                color: $warning;
+                
+                &::before {
+                  background: $warning;
+                }
+              }
+              
+              &.completed {
+                background: rgba($success, 0.15);
+                color: $success;
+                
+                &::before {
+                  background: $success;
+                }
+              }
+              
+              &.cancelled {
+                background: rgba($danger, 0.15);
+                color: $danger;
+                
+                &::before {
+                  background: $danger;
+                }
+              }
+            }
+          }
+          
+          button {
+            background: rgba($accent-primary, 0.2);
+            color: $accent-primary;
+            border: 1px solid rgba($accent-primary, 0.3);
+            padding: 0.6rem 1.25rem;
+            border-radius: $radius-md;
+            font-weight: 600;
+            cursor: pointer;
+            transition: $transition;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            
+            &:hover {
+              background: $accent-primary;
+              color: white;
+              transform: translateY(-2px);
+              box-shadow: 0 4px 12px rgba($accent-primary, 0.4);
+            }
+            
+            &:active {
+              transform: translateY(0);
+            }
+            
+            &::after {
+              content: '→';
+              transition: transform 0.2s;
+            }
+            
+            &:hover::after {
+              transform: translateX(4px);
+            }
+          }
+        }
+      }
+      
+      .no-orders {
+        padding: 3rem 0;
+        text-align: center;
+        color: $text-secondary;
+        font-size: 1.1rem;
+        background: $bg-element;
+        border-radius: $radius-md;
+        position: relative;
+        
+        &::before {
+          content: '📦';
+          display: block;
+          font-size: 3rem;
+          margin-bottom: 1rem;
+          opacity: 0.5;
+        }
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 100px;
+          height: 2px;
+          background: linear-gradient(90deg, transparent, $accent-primary, transparent);
+        }
+      }
+    }
+    
+    .error {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: rgba($danger, 0.15);
+      color: $danger;
+      border-radius: $radius-md;
+      border-left: 4px solid $danger;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      
+      &::before {
+        content: '⚠️';
+        margin-right: 0.75rem;
+        font-size: 1.2rem;
+      }
+    }
+  }
+}
+
+// Mobil uyumluluk için
+@media (max-width: 768px) {
+  mat-card {
+    margin: 1rem;
+    
+    mat-card-title {
+      padding: 1.25rem;
+      font-size: 1.5rem;
+      
+      &::after {
+        left: 1.25rem;
+        width: 50px;
+      }
+    }
+    
+    mat-card-content {
+      padding: 1.25rem;
+      
+      .order-list-wrapper {
+        mat-list {
+          mat-list-item {
+            ::ng-deep .mat-list-item-content {
+              padding: 0.75rem 1rem !important;
+              flex-direction: column !important;
+              align-items: flex-start !important;
+            }
+            
+            .order-info {
+              margin-bottom: 0.75rem;
+              width: 100%;
+              justify-content: space-between;
+              
+              strong {
+                margin-bottom: 0.5rem;
+              }
+            }
+            
+            button {
+              width: 100%;
+              justify-content: center;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Status için ek class'ları HTML'de kullanmak için
+::ng-deep .status-badge-wrapper {
+  display: inline;
+}

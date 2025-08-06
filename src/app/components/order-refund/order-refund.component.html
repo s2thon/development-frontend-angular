@@ -1,0 +1,36 @@
+<div class="refund-container">
+  <h2>İade Talebi Oluştur</h2>
+  
+  <div class="info-message">
+    <i class="fas fa-info-circle"></i>
+    <p>İade talebinizi oluşturduktan sonra, talebiniz incelenecek ve en kısa sürede sonuçlandırılacaktır.</p>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <form [formGroup]="refundForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="reason">İade Sebebi</label>
+      <textarea 
+        id="reason" 
+        formControlName="reason" 
+        placeholder="Lütfen iade sebebinizi detaylı bir şekilde açıklayınız..."
+        [class.invalid]="refundForm.get('reason')?.invalid && refundForm.get('reason')?.touched"
+      ></textarea>
+      <div class="error-text" *ngIf="refundForm.get('reason')?.invalid && refundForm.get('reason')?.touched">
+        <span *ngIf="refundForm.get('reason')?.errors?.['required']">İade sebebi gereklidir.</span>
+        <span *ngIf="refundForm.get('reason')?.errors?.['minlength']">İade sebebi en az 10 karakter olmalıdır.</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="goBack()">İptal</button>
+      <button type="submit" class="btn-submit" [disabled]="refundForm.invalid || loading">
+        <span *ngIf="!loading">İade Talebi Oluştur</span>
+        <span *ngIf="loading" class="spinner"></span>
+      </button>
+    </div>
+  </form>
+</div>

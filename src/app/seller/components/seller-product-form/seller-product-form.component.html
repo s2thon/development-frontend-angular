@@ -1,0 +1,191 @@
+<div class="product-form-container">
+  <h2>{{ isEdit ? "Edit Product" : "Add New Product" }}</h2>
+
+  <!-- Formun tetikleyicisi onSubmit fonksiyonu olarak kalıyor -->
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <!-- Ürün Adı -->
+    <label>
+      Name:
+      <input
+        formControlName="name"
+        type="text"
+        placeholder="Enter a product name"
+      />
+    </label>
+
+    <!-- Category -->
+    <div class="form-group">
+      <label for="categoryId">Category</label>
+      <div *ngIf="loadingCategories" class="loading-spinner"></div>
+      <select
+        id="categoryId"
+        formControlName="categoryId"
+        *ngIf="!loadingCategories && categories.length > 0"
+      >
+        <option [ngValue]="null" disabled>Select Category</option>
+        <option *ngFor="let category of categories" [value]="category.id">
+          {{ category.name }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Description and AI Button -->
+    <label>
+      Description:
+      <textarea
+        formControlName="description"
+        rows="4"
+        placeholder="Enter a description"
+      ></textarea>
+      <button
+        type="button"
+        class="ai-button"
+        (click)="generateDescription()"
+        [disabled]="
+          isGeneratingDescription ||
+          !form.get('name')?.valid ||
+          !form.get('categoryId')?.valid
+        "
+      >
+        <span *ngIf="isGeneratingDescription" class="spinner"></span>
+        <span *ngIf="!isGeneratingDescription">✨ Generate Description</span>
+      </button>
+    </label>
+
+    <!-- Price and Stock -->
+    <div class="row">
+      <label class="col">
+        Price:
+        <input formControlName="price" type="number" min="0" step="0.01" />
+      </label>
+      <label class="col">
+        Stock:
+        <input formControlName="stock" type="number" min="0" />
+      </label>
+    </div>
+
+    <!-- Image Section -->
+    <div class="image-section">
+      <label>Product Image</label>
+      <input
+        formControlName="imageUrl"
+        type="text"
+        placeholder="https://... or generate with AI"
+      />
+      <div class="separator">OR</div>
+      <button
+        type="button"
+        class="ai-button wide"
+        (click)="generatePreviewImage()"
+        [disabled]="isGeneratingImage || !form.get('name')?.valid"
+      >
+        <span *ngIf="isGeneratingImage" class="spinner"></span>
+        <span *ngIf="!isGeneratingImage">🎨 Generate Image with AI</span>
+      </button>
+      <div *ngIf="isGeneratingImage" class="preview-container loading">
+        <div class="spinner"></div>
+        <p>Generating image...</p>
+      </div>
+      <div *ngIf="previewImageSrc" class="preview-container">
+        <img [src]="previewImageSrc" alt="AI Generated Preview" />
+      </div>
+    </div>
+
+    <!-- Hata Mesajı -->
+    <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+    <!-- Butonlar -->
+    <div class="form-actions">
+      <!-- "disabled" durumu güncellendi: Fiyat analizi yapılırken de buton pasif olacak -->
+      <button
+        type="submit"
+        [disabled]="submitting || isAnalyzingPrice || form.invalid"
+      >
+        <span *ngIf="isAnalyzingPrice" class="spinner"></span>
+        <span *ngIf="!isAnalyzingPrice">{{ isEdit ? "Update" : "Add" }}</span>
+      </button>
+      <button type="button" (click)="router.navigate(['/seller/products'])">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- ===================================================================== -->
+<!-- YENİ VE GELİŞTİRİLMİŞ FİYAT ANALİZİ MODALI -->
+<!-- Bu bölüm component'in en sonuna eklendi -->
+<!-- ===================================================================== -->
+<div class="modal-overlay" *ngIf="showPriceAnalysisModal">
+  <div class="modal-content" *ngIf="priceAnalysisResult">
+    <!-- Modal Başlığı ve Durum Etiketi -->
+    <div class="modal-header">
+      <h3>Price Analysis Report</h3>
+      <span
+        class="status-badge"
+        [ngClass]="getStatusClass(priceAnalysisResult.status)"
+      >
+        {{ priceAnalysisResult.status }}
+      </span>
+    </div>
+
+    <!-- Analiz Özeti -->
+    <div class="analysis-summary">
+      <div class="summary-item">
+        <span class="label">Your Price</span>
+        <span class="value your-price">{{
+          priceAnalysisResult.your_price | currency : "TRY" : "₺"
+        }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="label">Market Average</span>
+        <span class="value">{{
+          priceAnalysisResult.competitor_analysis.avg_competitor_price
+            | currency : "TRY" : "₺"
+        }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="label">Lowest Competitor Price</span>
+        <span class="value">{{
+          priceAnalysisResult.competitor_analysis.min_competitor_price
+            | currency : "TRY" : "₺"
+        }}</span>
+      </div>
+    </div>
+
+    <!-- Analiz Mesajı -->
+    <div class="analysis-message">
+      <p>{{ priceAnalysisResult.message }}</p>
+    </div>
+
+    <!-- Recommendation (if any) -->
+    <div class="recommendation" *ngIf="priceAnalysisResult.status !== 'IDEAL'">
+      <strong>Recommended Price:</strong>
+      <span
+        >~{{
+          priceAnalysisResult.recommended_price | currency : "TRY" : "₺"
+        }}</span
+      >
+    </div>
+
+    <small class="competitor-info"
+      >{{ priceAnalysisResult.competitor_analysis.competitor_count }} competitor
+      products analyzed.</small
+    >
+
+    <hr />
+
+    <p class="question">
+      Do you want to proceed with saving this product at the current price?
+    </p>
+
+    <div class="modal-actions">
+      <!-- Bu butonlar, component.ts dosyasındaki cancelSave() ve proceedToSave() metodlarını çağırır -->
+      <button type="button" class="btn-secondary" (click)="cancelSave()">
+        Cancel / Edit Price
+      </button>
+      <button type="button" class="btn-primary" (click)="proceedToSave()">
+        Save Anyway
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="users-container">
+  <h2>User Management</h2>
+  
+  <div class="role-filters">
+    <button (click)="filterByRole('USER')" class="active">USER</button>
+    <button (click)="filterByRole('SELLER')">SELLER</button>
+    <button (click)="filterByRole('ADMIN')">ADMIN</button>
+    <button (click)="loadUsers()">All Users</button>
+  </div>
+  
+  <div *ngIf="loading" class="loading">
+    <span>Loading users...</span>
+  </div>
+  
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+  
+  <table *ngIf="!loading && users.length > 0" class="users-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Email</th>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.firstName }} {{ user.lastName }}</td>
+        <td>
+          <span [ngClass]="user.isBanned ? 'status-banned' : 'status-active'">
+            {{ user.isBanned ? 'Banned' : 'Active' }}
+          </span>
+        </td>
+        <td class="actions">
+          <button *ngIf="!user.isBanned" (click)="banUser(user.id)" class="ban-btn">
+            <i class="fas fa-ban"></i> Ban
+          </button>
+          <button *ngIf="user.isBanned" (click)="unbanUser(user.id)" class="unban-btn">
+            <i class="fas fa-check"></i> Unban
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div *ngIf="!loading && users.length === 0" class="no-users">
+    <p>No users found with the selected role.</p>
+  </div>
+</div>

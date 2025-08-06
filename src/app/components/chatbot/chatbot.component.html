@@ -1,0 +1,98 @@
+<div class="chatbot-container">
+  <!-- KAPALI HALİ -->
+  <button *ngIf="!isChatOpen" class="chat-fab" (click)="toggleChat()">
+    <img src="assets/s2-logo.jpg" alt="Chatbot Logo" />
+  </button>
+
+  <!-- AÇIK HALİ -->
+  <div *ngIf="isChatOpen" class="chat-window">
+    <!-- Başlık Kısmı -->
+    <div class="chat-header">
+      <div class="header-content">
+        <img class="header-avatar" src="assets/s2-logo.jpg" alt="Bot Avatar" />
+        <h3>AI Assistant</h3>
+      </div>
+      <!-- YENİ: Başlık butonları için sarmalayıcı -->
+      <div class="header-actions">
+        <!-- YENİ: Sohbeti Sıfırla Butonu -->
+        <button class="header-btn reset-btn" (click)="resetChat()" aria-label="Sohbeti Sıfırla">
+          <span class="material-symbols-outlined"> delete </span>
+        </button>
+        <button class="header-btn minimize-btn" (click)="toggleChat()" aria-label="Küçült"></button>
+      </div>
+    </div>
+
+    <!-- Mesajların Gösterildiği Alan -->
+    <div class="chat-body" #scrollMe>
+      <!-- Mesaj Döngüsü -->
+      <div *ngFor="let message of messages" class="message-row-wrapper">
+        <div class="message-row" [ngClass]="message.sender">
+          <img *ngIf="message.sender === 'bot'" class="bot-avatar" src="assets/s2-logo.jpg" alt="Bot Avatar" />
+          <div class="message-bubble" [ngClass]="message.sender">
+            <markdown [data]="message.text" class="markdown-content"></markdown>
+            <button *ngIf="message.sender === 'bot'" class="copy-btn" (click)="copyMessage(message.text)"
+              [attr.aria-label]="copiedMessage === message.text ? 'Kopyalandı!' : 'Mesajı Kopyala'">
+              <span class="material-symbols-outlined">
+                {{ copiedMessage === message.text ? 'done' : 'content_copy' }}
+              </span>
+            </button>
+          </div>
+        </div>
+        <!-- Öneri Butonları Alanı -->
+        <div *ngIf="message.suggestions && message.suggestions.length > 0" class="suggestions-container">
+          <button *ngFor="let suggestion of message.suggestions" class="suggestion-chip"
+            (click)="sendSuggestion(suggestion)">
+            {{ suggestion }}
+          </button>
+        </div>
+
+        <!-- YENİ: SAAT GÖSTERİM ALANI -->
+        <div class="timestamp-container" [ngClass]="message.sender">
+          <small class="message-timestamp">{{ message.timestamp | date:'shortTime' }}</small>
+        </div>
+      </div>
+
+      <!-- "Yazıyor..." Animasyonu -->
+      <div *ngIf="isLoading" class="message-row bot typing-indicator">
+        <img class="bot-avatar" src="assets/s2-logo.jpg" alt="Bot Avatar" />
+        <div class="message-bubble bot">
+          <div class="typing-animation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mesaj Yazma Alanı -->
+    <div class="chat-footer">
+
+      <!-- YENİ: MARKA YAZISI ALANI -->
+      <div class="chat-branding">
+        Powered by <strong>S2thon</strong>
+      </div>
+      <!-- MARKA YAZISI SONU -->
+
+
+      <form (ngSubmit)="sendMessage()">
+        <div class="input-wrapper">
+          <!-- DEĞİŞTİ: <input> yerine <textarea> kullanıyoruz -->
+          <textarea #textarea rows="1" [(ngModel)]="userInput" name="userInput" placeholder="Bir mesaj yazın..."
+            [disabled]="isLoading" (input)="autoResize(textarea)" (keydown.enter)="onEnterPress($event)"></textarea>
+          
+          <!-- --- DEĞİŞİKLİK BURADA BAŞLIYOR --- -->
+          <!-- Butonun içine, SVG yerine tekrar Material Icons'ı koyuyoruz -->
+          <button
+            type="submit"
+            [disabled]="isLoading || !userInput.trim()"
+            aria-label="Gönder"
+          >
+            <span class="material-symbols-outlined">send</span>
+          </button>
+          <!-- --- DEĞİŞİKLİK SONU --- -->
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

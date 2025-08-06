@@ -1,0 +1,438 @@
+@use "sass:color";
+// review-page.component.scss
+
+// Dark Themed Product Review Page
+
+// Renk ve tipografi değişkenleri - Dark tema için güncellendi
+$bg-dark: #121212;
+$bg-card: #1e1e24;
+$bg-element: #2d2d35;
+$text-primary: #e0e0e0;
+$text-secondary: #a0a0a0;
+$accent-color: #7e57c2; // Mor aksan rengi
+$accent-secondary: #03dac6; // Turkuaz vurgu
+$border-radius: 12px;
+$box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+$glow-effect: 0 0 15px rgba(126, 87, 194, 0.4);
+$transition-speed: 0.3s;
+
+.review-page {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: $bg-dark;
+  border-radius: $border-radius;
+  box-shadow: $box-shadow;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  color: $text-primary;
+  position: relative;
+  overflow: hidden;
+  
+  // Arkaplan aksan ışık efekti
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba($accent-color, 0.05) 0%, rgba($bg-dark, 0) 70%);
+    z-index: 0;
+    pointer-events: none;
+  }
+}
+
+.product-review-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  gap: 2.5rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.product-image-column {
+  flex: 0 0 40%;
+  
+  .product-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: $border-radius;
+    box-shadow: $box-shadow;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform $transition-speed, box-shadow $transition-speed;
+    
+    &:hover {
+      transform: scale(1.02);
+      box-shadow: $box-shadow, $glow-effect;
+    }
+  }
+}
+
+.product-details-column {
+  flex: 1;
+  
+  h2 {
+    font-size: 2rem;
+    color: $text-primary;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    background: linear-gradient(90deg, $text-primary, $accent-color);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: $accent-secondary;
+    margin-bottom: 1.75rem;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 10px rgba($accent-secondary, 0.3);
+  }
+  
+  .product-description {
+    background: $bg-card;
+    padding: 1.5rem;
+    border-radius: $border-radius;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-left: 3px solid $accent-color;
+    
+    h4 {
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      color: $text-primary;
+      border-bottom: 2px solid $accent-color;
+      padding-bottom: 0.5rem;
+    }
+    
+    p {
+      line-height: 1.6;
+      color: $text-secondary;
+    }
+  }
+
+  // Önceki yorumlar
+  .existing-reviews {
+    background: $bg-card;
+    border-radius: $border-radius;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    
+    h4 {
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      color: $text-primary;
+      border-bottom: 2px solid $accent-color;
+      padding-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      
+      &::before {
+        content: '★';
+        margin-right: 8px;
+        color: $accent-secondary;
+      }
+    }
+
+    .reviews-scroll {
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+
+      // Özelleştirilmiş scroll çubuğu
+      &::-webkit-scrollbar {
+        width: 6px;
+      }
+      &::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 3px;
+      }
+      &::-webkit-scrollbar-thumb {
+        background: $accent-color;
+        border-radius: 3px;
+      }
+    }
+
+    .review-card {
+      background: $bg-element;
+      padding: 1rem;
+      border-radius: $border-radius;
+      margin-bottom: 0.8rem;
+      transition: transform $transition-speed, box-shadow $transition-speed;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      
+      &:hover {
+        transform: translateX(5px);
+        box-shadow: 0 0 15px rgba($accent-color, 0.2);
+      }
+
+      .review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+
+        .review-user {
+          font-weight: 600;
+          color: $accent-secondary;
+        }
+        
+        .review-rating {
+          font-weight: 700;
+          color: $accent-color;
+          padding: 4px 10px;
+          background: rgba($accent-color, 0.15);
+          border-radius: 20px;
+        }
+      }
+
+      .review-comment {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 0.75rem;
+        color: $text-secondary;
+      }
+
+      .review-date {
+        font-size: 0.8rem;
+        color: rgba($text-secondary, 0.6);
+        font-style: italic;
+      }
+    }
+  }
+
+  // Yeni yorum formu
+  .review-form {
+    background: $bg-card;
+    padding: 1.5rem;
+    border-radius: $border-radius;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    border-top: 3px solid $accent-secondary;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba($accent-color, 0.05), transparent 70%);
+      border-radius: $border-radius;
+      pointer-events: none;
+    }
+
+    h4 {
+      margin-bottom: 1.25rem;
+      font-size: 1.3rem;
+      color: $text-primary;
+      border-bottom: 2px solid $accent-secondary;
+      padding-bottom: 0.5rem;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      margin: 1rem 0 0.4rem;
+      font-weight: 500;
+      color: $text-primary;
+    }
+
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 0.8rem;
+      background-color: $bg-element;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      font-size: 1rem;
+      color: $text-primary;
+      transition: border-color $transition-speed, box-shadow $transition-speed;
+
+      &:focus {
+        outline: none;
+        border-color: $accent-color;
+        box-shadow: 0 0 0 2px rgba($accent-color, 0.2);
+      }
+      
+      &::placeholder {
+        color: rgba($text-secondary, 0.5);
+      }
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.9rem 2rem;
+      background: linear-gradient(135deg, $accent-color, color.adjust($accent-color, $lightness: -15%));
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all $transition-speed;
+      position: relative;
+      overflow: hidden;
+      
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transform: skewX(-25deg);
+        transition: all 0.75s ease;
+      }
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba($accent-color, 0.4);
+        
+        &::before {
+          left: 100%;
+        }
+      }
+      
+      &:active {
+        transform: translateY(1px);
+      }
+    }
+
+    // Yıldız derecelendirme sistemi
+    .star-rating {
+      margin-bottom: 1.5rem;
+      
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: $text-primary;
+      }
+      
+      .stars-container {
+        background: rgba($bg-element, 0.6);
+        border-radius: 8px;
+        padding: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      
+      .stars {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        
+        .star-rating-text {
+          font-size: 1.1rem;
+          margin-bottom: 0.75rem;
+          color: $accent-secondary;
+          font-weight: 600;
+          letter-spacing: 1px;
+          transition: all 0.3s ease;
+          text-shadow: 0 0 8px rgba($accent-secondary, 0.4);
+        }
+        
+        .star-group {
+          display: flex;
+          flex-direction: row-reverse; // Ters sırada göstereceğiz ki 5.yıldıza tıklayınca 5 tane dolsun
+          justify-content: center;
+        }
+        
+        .star {
+          font-size: 1.75rem;
+          cursor: pointer;
+          padding: 0 0.25rem;
+          position: relative;
+          transition: all 0.3s ease;
+          
+          i {
+            color: rgba($accent-color, 0.25);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 2;
+          }
+          
+          // Aktif yıldızlar
+          &.active i {
+            color: $accent-secondary;
+            animation: starPulse 1s ease;
+          }
+          
+          // Hover efekti
+          .star-hover-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba($accent-secondary, 0.4) 0%, rgba($accent-secondary, 0) 70%);
+            border-radius: 50%;
+            z-index: 1;
+            opacity: 0;
+            transition: all 0.35s ease-out;
+          }
+          
+          &:hover {
+            transform: scale(1.1);
+            
+            i {
+              color: rgba($accent-color, 0.65);
+            }
+          }
+          
+          // Hover edildiğinde arka plan efekti
+          .star-hover-effect.visible {
+            width: 2.5rem;
+            height: 2.5rem;
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Animasyon keyframes
+@keyframes glowing {
+  0% { box-shadow: 0 0 5px rgba($accent-color, 0.5); }
+  50% { box-shadow: 0 0 20px rgba($accent-color, 0.8); }
+  100% { box-shadow: 0 0 5px rgba($accent-color, 0.5); }
+}
+
+@keyframes starPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+    text-shadow: 0 0 15px rgba($accent-secondary, 0.8);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes starFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}

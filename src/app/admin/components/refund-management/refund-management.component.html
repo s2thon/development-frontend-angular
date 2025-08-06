@@ -1,0 +1,128 @@
+<div class="refund-management">
+  <h2>İade Talepleri Yönetimi</h2>
+  
+  <!-- Filtre bölümü -->
+  <div class="filter-container">
+    <button [class.active]="statusFilter === 'ALL'" (click)="applyFilter('ALL')">Tümü</button>
+    <button [class.active]="statusFilter === 'REQUESTED'" (click)="applyFilter('REQUESTED')">Bekleyen</button>
+    <button [class.active]="statusFilter === 'APPROVED'" (click)="applyFilter('APPROVED')">Onaylanmış</button>
+    <button [class.active]="statusFilter === 'REJECTED'" (click)="applyFilter('REJECTED')">Reddedilmiş</button>
+    <button [class.active]="statusFilter === 'COMPLETED'" (click)="applyFilter('COMPLETED')">Tamamlanmış</button>
+  </div>
+  
+  <!-- Hata mesajı -->
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+  
+  <!-- Yükleniyor -->
+  <div *ngIf="loading" class="loading-container">
+    
+    <div class="spinner"></div>
+    <p>İade talepleri yükleniyor...</p>
+  </div>
+  
+  <!-- İade talepleri tablosu -->
+  <table class="refunds-table" *ngIf="!loading && !error && filteredRefunds.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Ürün</th>
+        <th>Kullanıcı</th>
+        <th>Tutar</th>
+        <th>Sebep</th>
+        <th>Talep Tarihi</th>
+        <th>Durum</th>
+        <th>İşlem</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let refund of filteredRefunds">
+        <td>{{ refund.id }}</td>
+        <td>{{ refund.productName }}</td>
+        <td>{{ refund.userName }}</td>
+        <td>{{ refund.amount | currency }}</td>
+        <td class="reason">{{ refund.reason }}</td>
+        <td>{{ formatDate(refund.requestDate) }}</td>
+        <td>
+          <span class="status-badge" [ngClass]="getStatusClass(refund.status)">
+            {{ refund.status === 'REQUESTED' ? 'Bekliyor' :
+               refund.status === 'APPROVED' ? 'Onaylandı' :
+               refund.status === 'REJECTED' ? 'Reddedildi' : 'Tamamlandı' }}
+          </span>
+        </td>
+        <td class="actions">
+          <button *ngIf="refund.status === 'REQUESTED'" 
+                  class="btn-approve" 
+                  (click)="openApproveDialog(refund)">
+            Onayla
+          </button>
+          <button *ngIf="refund.status === 'REQUESTED'" 
+                  class="btn-reject" 
+                  (click)="openRejectDialog(refund)">
+            Reddet
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <!-- Veri yoksa -->
+  <div *ngIf="!loading && !error && filteredRefunds.length === 0" class="no-data">
+    <p>Bu durumda iade talebi bulunmuyor.</p>
+  </div>
+
+  <!-- Onaylama Dialog -->
+  <div id="approveDialog" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>İade Talebini Onayla</h3>
+        <span class="close" (click)="closeDialog()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ürün:</strong> {{ selectedRefund?.productName }}</p>
+        <p><strong>Talep Eden:</strong> {{ selectedRefund?.userName }}</p>
+        <p><strong>Tutar:</strong> {{ selectedRefund?.amount | currency }}</p>
+        <p><strong>Sebep:</strong> {{ selectedRefund?.reason }}</p>
+        
+        <div class="form-group">
+          <label for="approveNote">Admin Notu (Opsiyonel):</label>
+          <textarea id="approveNote" [(ngModel)]="adminNote" placeholder="İade onay notu..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeDialog()">İptal</button>
+        <button class="btn-approve" (click)="approveRefund()" [disabled]="loading">
+          <span *ngIf="!loading">Onayla</span>
+          <span *ngIf="loading" class="spinner small"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reddetme Dialog -->
+  <div id="rejectDialog" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>İade Talebini Reddet</h3>
+        <span class="close" (click)="closeDialog()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ürün:</strong> {{ selectedRefund?.productName }}</p>
+        <p><strong>Talep Eden:</strong> {{ selectedRefund?.userName }}</p>
+        <p><strong>Tutar:</strong> {{ selectedRefund?.amount | currency }}</p>
+        <p><strong>Sebep:</strong> {{ selectedRefund?.reason }}</p>
+        
+        <div class="form-group">
+          <label for="rejectNote">Red Sebebi:</label>
+          <textarea id="rejectNote" [(ngModel)]="adminNote" placeholder="İade reddetme sebebi..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeDialog()">İptal</button>
+        <button class="btn-reject" (click)="rejectRefund()" [disabled]="loading">
+          <span *ngIf="!loading">Reddet</span>
+          <span *ngIf="loading" class="spinner small"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

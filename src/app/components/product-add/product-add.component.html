@@ -1,0 +1,131 @@
+<div class="product-add-container">
+  <h2>Add Product</h2>
+  <form (ngSubmit)="addProduct()" #productForm="ngForm" novalidate>
+    <!-- Product Name -->
+    <input
+      type="text"
+      placeholder="Product Name"
+      [(ngModel)]="name"
+      name="name"
+      required
+      #nameCtrl="ngModel"
+    />
+    <div *ngIf="nameCtrl.invalid && nameCtrl.touched" class="error">
+      Name is required
+    </div>
+
+    <!-- Category (ARTIK DROPDOWN) -->
+    <select
+      [(ngModel)]="categoryId"
+      name="categoryId"
+      required
+      #catCtrl="ngModel"
+    >
+      <option [ngValue]="null" disabled>Select a Category</option>
+      <option *ngFor="let cat of allCategories" [value]="cat.id">
+        {{ cat.name }}
+      </option>
+    </select>
+    <div *ngIf="catCtrl.invalid && catCtrl.touched" class="error">
+      Category is required
+    </div>
+
+    <!-- Description and AI Button -->
+    <div class="input-with-button">
+      <textarea
+        placeholder="Description"
+        [(ngModel)]="description"
+        name="description"
+        required
+        #descCtrl="ngModel"
+      ></textarea>
+      <button
+        type="button"
+        class="ai-button"
+        (click)="generateDescription()"
+        [disabled]="isGeneratingDescription || !name || !categoryId"
+      >
+        <span *ngIf="isGeneratingDescription" class="spinner"></span>
+        <span *ngIf="!isGeneratingDescription">✨ AI Description</span>
+      </button>
+    </div>
+    <div *ngIf="descCtrl.invalid && descCtrl.touched" class="error">
+      Description is required
+    </div>
+
+    <!-- Price and Stock -->
+    <div class="form-row">
+      <div class="form-group">
+        <input
+          type="number"
+          placeholder="Price"
+          [(ngModel)]="price"
+          name="price"
+          required
+          #priceCtrl="ngModel"
+        />
+        <div *ngIf="priceCtrl.invalid && priceCtrl.touched" class="error">
+          Price is required
+        </div>
+      </div>
+      <div class="form-group">
+        <input
+          type="number"
+          placeholder="Stock"
+          [(ngModel)]="stock"
+          name="stock"
+          required
+          #stockCtrl="ngModel"
+        />
+        <div *ngIf="stockCtrl.invalid && stockCtrl.touched" class="error">
+          Stock is required
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- IMAGE SECTION -->
+    <div class="image-section">
+      <label>Product Image</label>
+      <p class="info-text">Upload an image OR generate one with AI.</p>
+
+      <!-- File Upload -->
+      <input type="file" (change)="onFileSelected($event)" #fileInput />
+
+      <!-- OR -->
+      <div class="separator">OR</div>
+
+      <!-- AI Image Generation -->
+      <button
+        type="button"
+        class="ai-button wide"
+        (click)="generatePreviewImage()"
+        [disabled]="isGeneratingImage || !name"
+      >
+        <span *ngIf="isGeneratingImage" class="spinner"></span>
+        <span *ngIf="!isGeneratingImage">🎨 AI Generate Image</span>
+      </button>
+
+      <!-- AI Image Preview Area -->
+      <div *ngIf="isGeneratingImage" class="preview-container loading">
+        <div class="spinner"></div>
+        <p>Generating image...</p>
+      </div>
+      <div *ngIf="previewImageSrc" class="preview-container">
+        <img [src]="previewImageSrc" alt="AI Generated Preview" />
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="
+        productForm.invalid || (!selectedFile && !generatedImageDataUrl)
+      "
+    >
+      Add Product
+    </button>
+
+    <div *ngIf="errorMessage" class="error message">{{ errorMessage }}</div>
+  </form>
+</div>
